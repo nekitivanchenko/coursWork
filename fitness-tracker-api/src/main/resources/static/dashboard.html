@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Главная</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .session-modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.2s ease;
+            overflow: hidden;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .session-modal-header {
+            padding: 20px 24px;
+            background: #fef3c7;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #fde68a;
+        }
+        .session-modal-header i {
+            font-size: 28px;
+        }
+        .session-modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .session-modal-body {
+            padding: 24px;
+            color: #374151;
+            line-height: 1.5;
+        }
+        .session-modal-footer {
+            padding: 16px 24px;
+            background: #f9fafb;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            border-top: 1px solid #e5e7eb;
+        }
+        .btn-ok {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .btn-ok:hover {
+            background: #2563eb;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        .toast-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast-body {
+            padding: 12px 16px;
+        }
+        .toast-footer {
+            padding: 12px 16px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            background: white;
+        }
+        .toast.warning .toast-header {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .toast.error .toast-header {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .toast.success .toast-header {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        .btn-secondary {
+            background: #9ca3af;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #6b7280;
+        }
+        .lang-triple {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: #f1f5f9;
+            padding: 0.35rem 0.9rem;
+            border-radius: 60px;
+        }
+        .lang-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 40px;
+            min-width: 68px;
+            transition: all 0.2s;
+        }
+        .lang-symbol {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .lang-native-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .lang-item.active {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 6px rgba(59,130,246,0.3);
+        }
+        .lang-item:not(.active):hover {
+            background: #e2e8f0;
+        }
+        @media (max-width: 640px) {
+            .lang-triple {
+                gap: 0.25rem;
+                padding: 0.2rem 0.6rem;
+            }
+            .lang-item {
+                min-width: 52px;
+                padding: 4px 6px;
+            }
+            .lang-symbol {
+                font-size: 0.9rem;
+            }
+            .lang-native-label {
+                font-size: 0.55rem;
+            }
+            .toast {
+                min-width: 260px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+<div id="toastContainer"></div>
+<div class="min-h-screen">
+    <div class="bg-white shadow">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2"><i class="fas fa-heartbeat text-red-500 text-2xl"></i><span class="font-bold text-xl" data-i18n="app_name">Fitness Tracker</span></div>
+            <div class="lang-triple">
+                <div class="lang-item" data-lang="ru"><div class="lang-symbol">RU</div><span class="lang-native-label">Русский</span></div>
+                <div class="lang-item" data-lang="en"><div class="lang-symbol">EN</div><span class="lang-native-label">English</span></div>
+                <div class="lang-item" data-lang="zh"><div class="lang-symbol">中文</div><span class="lang-native-label">中文</span></div>
+            </div>
+            <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition"><i class="fas fa-sign-out-alt mr-1"></i><span data-i18n="logout_btn">Выйти</span></button>
+        </div>
+    </div>
+    <div class="bg-white border-t">
+        <div class="container mx-auto px-4">
+            <div class="flex gap-1 overflow-x-auto">
+                <a href="/dashboard.html" class="px-4 py-3 text-blue-600 border-b-2 border-blue-600" data-i18n="nav_home">Главная</a>
+                <a href="/workouts.html" class="px-4 py-3 text-gray-600 hover:text-blue-600" data-i18n="nav_workouts">Тренировки</a>
+                <a href="/media.html" class="px-4 py-3 text-gray-600 hover:text-blue-600" data-i18n="nav_media">Медиа</a>
+                <a href="/profile.html" class="px-4 py-3 text-gray-600 hover:text-blue-600" data-i18n="nav_profile">Профиль</a>
+            </div>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6" data-i18n="dashboard_title">Дашборд</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-blue-500 text-white rounded-xl p-6 shadow-md"><i class="fas fa-dumbbell text-3xl mb-2"></i><p class="text-sm opacity-90" data-i18n="total_workouts_label">Всего тренировок</p><p id="totalWorkouts" class="text-3xl font-bold">0</p></div>
+            <div class="bg-orange-500 text-white rounded-xl p-6 shadow-md"><i class="fas fa-fire text-3xl mb-2"></i><p class="text-sm opacity-90" data-i18n="total_calories_label">Сожжено калорий</p><p id="totalCalories" class="text-3xl font-bold">0</p></div>
+            <div class="bg-green-500 text-white rounded-xl p-6 shadow-md"><i class="fas fa-clock text-3xl mb-2"></i><p class="text-sm opacity-90" data-i18n="total_minutes_label">Всего минут</p><p id="totalMinutes" class="text-3xl font-bold">0</p></div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-6"><h2 class="text-xl font-bold mb-4" data-i18n="recent_workouts_title">Последние тренировки</h2><div id="recentWorkouts" class="space-y-2"><p class="text-gray-500 text-center py-4" data-i18n="loading_text">Загрузка...</p></div></div>
+    </div>
+</div>
+<script>
+    const API = 'http://localhost:8088';
+    let sessionExpiredShown = false;
+    let warningToastElement = null;
+    let sessionTimerIds = { warning: null, expire: null };
+    const FIVE_MINUTES = 5 * 60 * 1000;
+
+    const translations = {
+        ru: {
+            app_name:"Fitness Tracker", logout_btn:"Выйти", nav_home:"Главная", nav_workouts:"Тренировки", nav_media:"Медиа", nav_profile:"Профиль",
+            dashboard_title:"Дашборд", total_workouts_label:"Всего тренировок", total_calories_label:"Сожжено калорий", total_minutes_label:"Всего минут",
+            recent_workouts_title:"Последние тренировки", loading_text:"Загрузка...", no_workouts:"Нет тренировок", minutes_short:"мин", calories_short:"ккал",
+            error_load:"Ошибка загрузки данных",
+            type_cardio:"🏃 Кардио", type_strength:"💪 Силовая", type_yoga:"🧘 Йога", type_pilates:"🧘‍♀️ Пилатес", type_crossfit:"⚡ Кроссфит",
+            type_swimming:"🏊 Плавание", type_cycling:"🚴 Велоспорт", type_running:"🏃‍♂️ Бег", type_walking:"🚶 Ходьба", type_stretching:"🤸 Растяжка",
+            type_functional:"🏋️‍♂️ Функциональная", type_boxing:"🥊 Бокс", type_dance:"💃 Танцы", type_other:"📋 Другое",
+            session_expired_title:"Сессия истекла", session_expired_msg:"Ваша сессия истекла. Пожалуйста, войдите снова, чтобы продолжить работу.",
+            session_warning_title:"Внимание! Сессия скоро истечет", session_warning_msg:"Ваша сессия истечет через 5 минут. Для продления нажмите кнопку ниже.",
+            extend_session:"Продлить сессию", close_btn:"Закрыть", session_extended:"Сессия продлена", session_extended_msg:"Сессия успешно продлена!",
+            server_error:"Сервер не доступен. Проверьте порт 8088."
+        },
+        en: {
+            app_name:"Fitness Tracker", logout_btn:"Logout", nav_home:"Home", nav_workouts:"Workouts", nav_media:"Media", nav_profile:"Profile",
+            dashboard_title:"Dashboard", total_workouts_label:"Total Workouts", total_calories_label:"Calories Burned", total_minutes_label:"Total Minutes",
+            recent_workouts_title:"Recent Workouts", loading_text:"Loading...", no_workouts:"No workouts", minutes_short:"min", calories_short:"cal",
+            error_load:"Data loading error",
+            type_cardio:"🏃 Cardio", type_strength:"💪 Strength", type_yoga:"🧘 Yoga", type_pilates:"🧘‍♀️ Pilates", type_crossfit:"⚡ Crossfit",
+            type_swimming:"🏊 Swimming", type_cycling:"🚴 Cycling", type_running:"🏃‍♂️ Running", type_walking:"🚶 Walking", type_stretching:"🤸 Stretching",
+            type_functional:"🏋️‍♂️ Functional", type_boxing:"🥊 Boxing", type_dance:"💃 Dance", type_other:"📋 Other",
+            session_expired_title:"Session Expired", session_expired_msg:"Your session has expired. Please log in again to continue.",
+            session_warning_title:"Warning! Session expires soon", session_warning_msg:"Your session will expire in 5 minutes. Click below to extend.",
+            extend_session:"Extend session", close_btn:"Close", session_extended:"Session extended", session_extended_msg:"Session successfully extended!",
+            server_error:"Server unavailable. Check port 8088."
+        },
+        zh: {
+            app_name:"健身追踪器", logout_btn:"退出", nav_home:"主页", nav_workouts:"训练", nav_media:"媒体", nav_profile:"个人资料",
+            dashboard_title:"仪表板", total_workouts_label:"总训练次数", total_calories_label:"消耗卡路里", total_minutes_label:"总分钟数",
+            recent_workouts_title:"最近训练", loading_text:"加载中...", no_workouts:"暂无训练", minutes_short:"分钟", calories_short:"卡路里",
+            error_load:"数据加载错误",
+            type_cardio:"🏃 有氧", type_strength:"💪 力量", type_yoga:"🧘 瑜伽", type_pilates:"🧘‍♀️ 普拉提", type_crossfit:"⚡ 混合健身",
+            type_swimming:"🏊 游泳", type_cycling:"🚴 骑行", type_running:"🏃‍♂️ 跑步", type_walking:"🚶 步行", type_stretching:"🤸 拉伸",
+            type_functional:"🏋️‍♂️ 功能性", type_boxing:"🥊 拳击", type_dance:"💃 舞蹈", type_other:"📋 其他",
+            session_expired_title:"会话已过期", session_expired_msg:"您的会话已过期。请重新登录以继续。",
+            session_warning_title:"警告！会话即将过期", session_warning_msg:"您的会话将在5分钟后过期。点击下方按钮延长会话。",
+            extend_session:"延长会话", close_btn:"关闭", session_extended:"会话已延长", session_extended_msg:"会话已成功延长！",
+            server_error:"服务器不可用，请确保应用在8088端口运行。"
+        }
+    };
+    let currentLang = localStorage.getItem('app_lang') || 'ru';
+
+    function getWorkoutTypeName(type) {
+        const t = translations[currentLang];
+        const typeMap = { 'CARDIO': t.type_cardio, 'STRENGTH': t.type_strength, 'YOGA': t.type_yoga, 'PILATES': t.type_pilates, 'CROSSFIT': t.type_crossfit, 'SWIMMING': t.type_swimming, 'CYCLING': t.type_cycling, 'RUNNING': t.type_running, 'WALKING': t.type_walking, 'STRETCHING': t.type_stretching, 'FUNCTIONAL': t.type_functional, 'BOXING': t.type_boxing, 'DANCE': t.type_dance, 'OTHER': t.type_other };
+        return typeMap[type] || type;
+    }
+
+    function applyTranslations() { const t = translations[currentLang]; if(!t) return; document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if(t[key]) el.innerText = t[key]; }); }
+
+    function recreateActiveSessionWarning() {
+        if (warningToastElement && warningToastElement.parentElement) {
+            warningToastElement.remove();
+            warningToastElement = null;
+        }
+        const token = localStorage.getItem('token');
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const expiresAt = payload.exp * 1000;
+                const timeLeft = expiresAt - Date.now();
+                if (timeLeft > 0 && timeLeft <= FIVE_MINUTES) {
+                    showSessionWarning();
+                }
+            } catch(e) { console.error('Error checking session time:', e); }
+        }
+    }
+
+    function setLanguage(lang) {
+        if(!translations[lang]) return;
+        currentLang = lang;
+        localStorage.setItem('app_lang', lang);
+        applyTranslations();
+        document.querySelectorAll('.lang-item').forEach(item => {
+            if(item.getAttribute('data-lang') === lang) item.classList.add('active');
+            else item.classList.remove('active');
+        });
+        loadData();
+        recreateActiveSessionWarning();
+    }
+
+    function initLangTriple() {
+        document.querySelectorAll('.lang-item').forEach(item => {
+            item.addEventListener('click', () => setLanguage(item.getAttribute('data-lang')));
+            if(item.getAttribute('data-lang') === currentLang) item.classList.add('active');
+        });
+        applyTranslations();
+    }
+
+    function showSessionExpiredModal() {
+        if (sessionExpiredShown) return;
+        sessionExpiredShown = true;
+        const t = translations[currentLang];
+        const existingOverlay = document.querySelector('.modal-overlay');
+        if (existingOverlay) existingOverlay.remove();
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.id = 'sessionExpiredOverlay';
+        overlay.innerHTML = `
+            <div class="session-modal">
+                <div class="session-modal-header">
+                    <i class="fas fa-clock"></i>
+                    <h3>${t.session_expired_title}</h3>
+                </div>
+                <div class="session-modal-body">
+                    <p>${t.session_expired_msg}</p>
+                </div>
+                <div class="session-modal-footer">
+                    <button class="btn-ok" id="sessionModalOkBtn">OK</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+        const okBtn = document.getElementById('sessionModalOkBtn');
+        if (okBtn) {
+            okBtn.onclick = function() {
+                redirectToLoginNow();
+            };
+        }
+        overlay.onclick = function(e) {
+            if (e.target === overlay) return;
+        };
+    }
+
+    function showSessionWarning() {
+        if (warningToastElement && document.body.contains(warningToastElement)) return;
+        const t = translations[currentLang];
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast warning';
+        toast.style.backgroundColor = 'white';
+        warningToastElement = toast;
+        toast.innerHTML = `
+            <div class="toast-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>${t.session_warning_title}</span>
+            </div>
+            <div class="toast-body">
+                <p>${t.session_warning_msg}</p>
+            </div>
+            <div class="toast-footer">
+                <button class="btn btn-primary" id="extendSessionBtn">${t.extend_session}</button>
+                <button class="btn btn-secondary" id="closeWarningBtn">${t.close_btn}</button>
+            </div>
+        `;
+        container.appendChild(toast);
+        const extendBtn = document.getElementById('extendSessionBtn');
+        if (extendBtn) {
+            extendBtn.onclick = function() {
+                extendSession();
+            };
+        }
+        const closeBtn = document.getElementById('closeWarningBtn');
+        if (closeBtn) {
+            closeBtn.onclick = function() {
+                if (toast.parentElement) {
+                    toast.style.animation = 'slideOut 0.3s ease forwards';
+                    setTimeout(() => toast.remove(), 300);
+                    warningToastElement = null;
+                }
+            };
+        }
+        setTimeout(() => {
+            if (toast && toast.parentElement) {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentElement) toast.remove();
+                    if (warningToastElement === toast) warningToastElement = null;
+                }, 300);
+            }
+        }, 15000);
+    }
+
+    window.redirectToLoginNow = function() {
+        sessionExpiredShown = false;
+        document.body.style.overflow = '';
+        localStorage.clear();
+        window.location.href = '/';
+    };
+
+    async function extendSession() {
+        try {
+            const rt = localStorage.getItem('refreshToken');
+            if(!rt) { redirectToLoginNow(); return; }
+            const res = await fetch(`${API}/api/v1/users/auth/refresh`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({refreshToken:rt}) });
+            if(res.ok) {
+                const data = await res.json();
+                localStorage.setItem('token', data.token);
+                if(data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+                if (warningToastElement && warningToastElement.parentElement) {
+                    warningToastElement.remove();
+                    warningToastElement = null;
+                }
+                const container = document.getElementById('toastContainer');
+                container.innerHTML = '';
+                const t = translations[currentLang];
+                const successToast = document.createElement('div');
+                successToast.className = 'toast success';
+                successToast.innerHTML = `<div class="toast-header"><i class="fas fa-check-circle"></i><span>${t.session_extended}</span></div><div class="toast-body"><p>${t.session_extended_msg}</p></div>`;
+                container.appendChild(successToast);
+                setTimeout(() => {
+                    if (successToast.parentElement) {
+                        successToast.style.animation = 'slideOut 0.3s ease forwards';
+                        setTimeout(() => successToast.remove(), 300);
+                    }
+                }, 3000);
+                startSessionTimer();
+                loadData();
+            } else {
+                redirectToLoginNow();
+            }
+        } catch(e){
+            redirectToLoginNow();
+        }
+    }
+
+    function startSessionTimer() {
+        if (sessionTimerIds.warning) {
+            clearTimeout(sessionTimerIds.warning);
+            sessionTimerIds.warning = null;
+        }
+        if (sessionTimerIds.expire) {
+            clearTimeout(sessionTimerIds.expire);
+            sessionTimerIds.expire = null;
+        }
+
+        const token = localStorage.getItem('token');
+        if (!token) return;
+
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            const expiresAt = payload.exp * 1000;
+            const timeLeft = expiresAt - Date.now();
+
+            if (timeLeft <= 0) {
+                showSessionExpiredModal();
+                return;
+            }
+
+            sessionTimerIds.expire = setTimeout(() => {
+                showSessionExpiredModal();
+            }, timeLeft);
+
+            if (timeLeft > FIVE_MINUTES) {
+                const warningDelay = timeLeft - FIVE_MINUTES;
+                sessionTimerIds.warning = setTimeout(() => {
+                    showSessionWarning();
+                }, warningDelay);
+            } else if (timeLeft > 0 && timeLeft <= FIVE_MINUTES) {
+                showSessionWarning();
+            }
+        } catch(e) {
+            console.error('Error parsing token:', e);
+        }
+    }
+
+    function handleUnauthorized() {
+        showSessionExpiredModal();
+    }
+
+    async function apiRequest(url) {
+        const token = localStorage.getItem('token');
+        if(!token){ handleUnauthorized(); throw new Error('No token'); }
+        try{
+            const res = await fetch(`${API}${url}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            if(res.status === 401 || res.status === 403) { handleUnauthorized(); throw new Error('Unauthorized'); }
+            if(!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res;
+        } catch(err) {
+            if(err.message === 'Unauthorized') throw err;
+            if(err.message.includes('Failed to fetch')){
+                const t = translations[currentLang];
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = 'toast error';
+                toast.innerHTML = `<div class="toast-header"><i class="fas fa-exclamation-circle"></i><span>Ошибка</span></div><div class="toast-body">${t.server_error}</div>`;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 5000);
+            }
+            throw err;
+        }
+    }
+
+    async function loadData() {
+        try {
+            const userRes = await apiRequest('/api/v1/users');
+            const users = await userRes.json();
+            const workoutRes = await apiRequest('/api/v1/workouts');
+            const workouts = await workoutRes.json();
+            if(workouts?.length > 0){
+                const total = workouts.length, calories = workouts.reduce((s,w)=>s+w.caloriesBurned,0), minutes = workouts.reduce((s,w)=>s+w.durationMinutes,0);
+                document.getElementById('totalWorkouts').textContent = total;
+                document.getElementById('totalCalories').textContent = calories;
+                document.getElementById('totalMinutes').textContent = minutes;
+                const recent = workouts.slice(-5).reverse();
+                let html = '';
+                const t = translations[currentLang];
+                recent.forEach(w => {
+                    const typeName = getWorkoutTypeName(w.type);
+                    const locale = currentLang === 'ru' ? 'ru-RU' : (currentLang === 'zh' ? 'zh-CN' : 'en-US');
+                    const formattedDate = new Date(w.createdAt).toLocaleString(locale);
+                    html += `<div class="border-b border-gray-100 pb-3 flex justify-between items-center hover:bg-gray-50 p-2 rounded"><div><span class="font-semibold">${typeName}</span><div class="text-gray-400 text-xs">${formattedDate}</div></div><div class="text-sm"><span class="text-gray-600">${w.durationMinutes} ${t.minutes_short}</span><span class="text-gray-600 ml-3">${w.caloriesBurned} ${t.calories_short}</span></div></div>`;
+                });
+                document.getElementById('recentWorkouts').innerHTML = html;
+            } else {
+                const t = translations[currentLang];
+                document.getElementById('recentWorkouts').innerHTML = `<div class="text-center text-gray-500 py-8"><i class="fas fa-dumbbell text-4xl mb-2 text-gray-300"></i><p>${t.no_workouts}</p></div>`;
+                ['totalWorkouts','totalCalories','totalMinutes'].forEach(id=>{if(document.getElementById(id)) document.getElementById(id).textContent='0';});
+            }
+            startSessionTimer();
+        } catch(e){
+            if(e.message !== 'Unauthorized' && e.message !== 'No token'){
+                const t = translations[currentLang];
+                document.getElementById('recentWorkouts').innerHTML = `<p class="text-red-500 text-center py-4">${t.error_load}</p>`;
+            }
+        }
+    }
+
+    function logout() { localStorage.clear(); window.location.href='/'; }
+
+    (function checkTokenOnLoad() {
+        const token = localStorage.getItem('token');
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const exp = payload.exp * 1000;
+                if (Date.now() >= exp) {
+                    showSessionExpiredModal();
+                } else {
+                    startSessionTimer();
+                }
+            } catch(e) { console.error('Token parse error:', e); }
+        }
+    })();
+
+    if(!localStorage.getItem('token')) {
+        if(window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+            showSessionExpiredModal();
+        } else {
+            window.location.href = '/';
+        }
+    } else {
+        initLangTriple();
+        loadData();
+    }
+</script>
+</body>
+</html>

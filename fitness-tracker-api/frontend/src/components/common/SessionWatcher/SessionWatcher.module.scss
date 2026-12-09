@@ -1,0 +1,67 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-session;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+  background: rgba($color-ink-950, 0.85);
+  backdrop-filter: blur($blur-sm);
+  animation: fade-in $duration-slower $ease-out both;
+}
+
+.dialog {
+  width: 100%;
+  max-width: $prose-max-width-xs;
+  overflow: hidden;
+  border: $border-width solid $color-line;
+  border-radius: $radius-3xl;
+  background: $color-ink-900;
+  box-shadow: $shadow-2xl;
+  animation: scale-in $duration-scale $ease-out both;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  border-bottom: $border-width solid $color-line;
+  background: rgba($color-amber-400, 0.1);
+}
+
+.iconBadge {
+  display: grid;
+  width: $icon-badge-md;
+  height: $icon-badge-md;
+  place-items: center;
+  border-radius: $radius-2xl;
+  background: rgba($color-amber-400, 0.15);
+  color: $color-amber-300;
+}
+
+.icon {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+}
+
+.message {
+  padding: $space-5;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-300;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: $space-4 $space-5;
+  border-top: $border-width solid $color-line;
+}

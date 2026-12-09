@@ -1,0 +1,11 @@
+.skeleton {
+  border-radius: $radius-2xl;
+  background-image: linear-gradient(
+    90deg,
+    $skeleton-base,
+    $skeleton-highlight,
+    $skeleton-base
+  );
+  background-size: 200% 100%;
+  animation: shimmer $duration-shimmer $ease-linear infinite;
+}

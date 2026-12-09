@@ -17,7 +17,7 @@ import javax.security.sasl.AuthenticationException;
 
 @Tag(name = "Authentication", description = "User authentication and token management API")
 public interface AuthControllerDocs {
-    
+
     @Operation(
             summary = "User sign in",
             description = "Authenticate user and get JWT tokens"

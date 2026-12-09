@@ -1,0 +1,66 @@
+[
+  {
+    "match": "UserServiceGapTest.getById_whenUserMissing*",
+    "reason": "RuntimeException instead of UserNotFoundException: the API responds with 500 instead of 404"
+  },
+  {
+    "match": "UserServiceGapTest.delete_whenUserMissing*",
+    "reason": "RuntimeException instead of UserNotFoundException: the API responds with 500 instead of 404"
+  },
+  {
+    "match": "UserServiceGapTest.register_whenUsernameExists*",
+    "reason": "RuntimeException instead of IllegalArgumentException when the username is taken"
+  },
+  {
+    "match": "UserServiceGapTest.register_whenEmailExists*",
+    "reason": "RuntimeException instead of IllegalArgumentException when the email is taken"
+  },
+  {
+    "match": "AuthControllerWebTest.signIn_withInvalidCredentials*",
+    "reason": "500 instead of 401 for invalid credentials"
+  },
+  {
+    "match": "AuthControllerWebTest.refresh_withInvalidToken*",
+    "reason": "500 instead of 401 for an invalid refresh token"
+  },
+  {
+    "match": "AuthControllerWebTest.signIn_withEmptyBody*",
+    "reason": "200 instead of 400: sign-in does not validate an empty request body"
+  },
+  {
+    "match": "ProgressMediaControllerWebTest.getMediaByWorkoutType_invalidType*",
+    "reason": "409 instead of 400 for an invalid workout type"
+  },
+  {
+    "match": "ProgressMediaControllerIntegrationTest.getMediaByWorkoutType_invalidType*",
+    "reason": "409 instead of 400 for an invalid workout type"
+  },
+  {
+    "match": "ProgressMediaServiceGapTest.getMediaByWorkoutType_invalidType*",
+    "reason": "An invalid workout type is not rejected"
+  },
+  {
+    "match": "ProgressMediaServiceGapTest.uploadMedia_emptyFile*",
+    "reason": "An empty file is not rejected on media upload"
+  },
+  {
+    "match": "ProgressMediaServiceGapTest.uploadMedia_nonImageContentType*",
+    "reason": "A non-image file is not rejected on media upload"
+  },
+  {
+    "match": "client.gap.test.ts.clears refresh token*",
+    "reason": "The refresh token is not cleared after a failed refresh"
+  },
+  {
+    "match": "format.gap.test.ts.renders localized placeholder instead*",
+    "reason": "Invalid Date instead of a localized placeholder"
+  },
+  {
+    "match": "format.gap.test.ts.renders localized placeholder for date-only*",
+    "reason": "Invalid Date instead of a localized placeholder (date-only)"
+  },
+  {
+    "match": "*.audit.test.*",
+    "reason": "Audit test: fails on purpose until the described gap is fixed"
+  }
+]

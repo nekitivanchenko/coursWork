@@ -1,0 +1,39 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-0-5;
+  padding: $space-1;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-full;
+  background: $surface-glass;
+}
+
+.option {
+  height: $space-7;
+  min-width: $space-9;
+  padding-inline: $space-2;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-wide;
+  color: $color-mist-400;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-white, 0.05);
+    color: $color-white;
+  }
+}
+
+.optionActive {
+  background: $color-volt-400;
+  color: $color-ink-950;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    background: $color-volt-300;
+    color: $color-ink-950;
+  }
+}

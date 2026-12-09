@@ -1,0 +1,43 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-12 $space-6;
+  text-align: center;
+}
+
+.iconBadge {
+  display: grid;
+  width: $space-14;
+  height: $space-14;
+  place-items: center;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-2xl;
+  background: $surface-glass;
+  color: $color-mist-400;
+}
+
+.icon {
+  width: $icon-size-lg;
+  height: $icon-size-lg;
+}
+
+.title {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.description {
+  max-width: $prose-max-width-xs;
+  margin-top: $space-1-5;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-500;
+}
+
+.action {
+  margin-top: $space-5;
+}

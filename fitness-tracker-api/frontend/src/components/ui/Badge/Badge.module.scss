@@ -1,0 +1,50 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1-5;
+  padding: $space-1 $space-2-5;
+  border: $border-width solid $color-transparent;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  line-height: $line-height-none;
+  white-space: nowrap;
+}
+
+.neutral {
+  border-color: $color-line-strong;
+  background: $surface-hover;
+  color: $color-mist-300;
+}
+
+.volt {
+  border-color: rgba($color-volt-400, 0.25);
+  background: rgba($color-volt-400, 0.1);
+  color: $color-volt-300;
+}
+
+.danger {
+  border-color: rgba($color-coral-400, 0.25);
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+}
+
+.sky {
+  border-color: rgba($color-sky-400, 0.25);
+  background: rgba($color-sky-400, 0.1);
+  color: $color-sky-300;
+}
+
+.violet {
+  border-color: rgba($color-violet-400, 0.25);
+  background: rgba($color-violet-400, 0.1);
+  color: $color-violet-300;
+}
+
+.amber {
+  border-color: rgba($color-amber-400, 0.25);
+  background: rgba($color-amber-400, 0.1);
+  color: $color-amber-300;
+}

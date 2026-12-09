@@ -1,0 +1,50 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:audit": "jest --config jest.audit.config.cjs",
+    "test:audit:watch": "jest --config jest.audit.config.cjs --watch",
+    "test:all": "jest && jest --config jest.audit.config.cjs",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "test:visual:report": "playwright show-report",
+    "test:e2e": "playwright test --config playwright.api.config.ts",
+    "report": "powershell -ExecutionPolicy Bypass -File ../scripts/generate-test-report.ps1 -AggregateOnly",
+    "report:all": "powershell -ExecutionPolicy Bypass -File ../scripts/generate-test-report.ps1 -RunAll",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@swc/jest": "^0.2.39",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "oxlint": "^1.90.0",
+    "sass": "^1.108.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  }
+}

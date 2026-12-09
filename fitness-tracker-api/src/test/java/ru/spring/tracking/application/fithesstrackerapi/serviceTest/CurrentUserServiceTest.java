@@ -34,7 +34,7 @@ class CurrentUserServiceTest {
         currentUserService = new CurrentUserService();
         testUser = TestDataFactory.createMyUser(TestDataFactory.TEST_USER_ID);
         userDetails = new CustomUserDetails(testUser);
-        
+
         SecurityContextHolder.setContext(securityContext);
     }
 

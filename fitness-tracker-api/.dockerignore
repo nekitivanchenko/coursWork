@@ -1,0 +1,17 @@
+target/
+.git/
+.idea/
+.vscode/
+frontend/node/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/public/reports/
+frontend/public/test-report.json
+frontend/public/coverage-summary.json
+frontend/public/jest-results.json
+frontend/audit-results.json
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+*.iml

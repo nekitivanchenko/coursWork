@@ -1,0 +1,376 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include from-sm {
+    gap: $space-6;
+  }
+}
+
+.addLink {
+  display: inline-flex;
+  height: $control-height-md;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding-inline: $space-5;
+  border-radius: $radius-full;
+  background: $color-volt-400;
+  box-shadow: $shadow-glow;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-ink-950;
+  transition:
+    background-color $duration-base $ease-in-out,
+    transform $duration-fast $ease-in-out;
+
+  &:hover {
+    background: $color-volt-300;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.addIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.statGrid {
+  display: grid;
+  gap: $space-4;
+
+  @include from-sm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.statSkeleton {
+  height: $stat-card-height;
+}
+
+.layout {
+  display: grid;
+  gap: $space-4;
+
+  @include from-lg {
+    grid-template-columns: repeat(5, 1fr);
+    gap: $space-6;
+  }
+}
+
+.activityCard {
+  @include card;
+  @include animate-in(fade-up, $duration-slower);
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+
+  @include from-lg {
+    grid-column: span 2;
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.sectionTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+}
+
+.sectionSubtitle {
+  margin-top: $space-0-5;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+}
+
+.chart {
+  display: flex;
+  height: $chart-height;
+  align-items: flex-end;
+  gap: $space-1-5;
+  margin-top: $space-6;
+
+  @include from-sm {
+    gap: $space-2;
+  }
+}
+
+.chartColumn {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-1-5;
+}
+
+.chartValue {
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-bold;
+  color: $color-mist-500;
+  opacity: 0;
+  transition: opacity $duration-base $ease-in-out;
+
+  .chartColumn:hover & {
+    opacity: 1;
+  }
+}
+
+.chartBarWrap {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.chartBar {
+  width: 100%;
+  border-radius: $radius-md $radius-md 0 0;
+  background: linear-gradient(
+    to top,
+    rgba($color-volt-400, 0.2),
+    $color-volt-400
+  );
+  transition:
+    height $duration-slower $ease-out,
+    background-color $duration-slower $ease-in-out;
+
+  .chartColumn:hover & {
+    background: linear-gradient(
+      to top,
+      rgba($color-volt-400, 0.25),
+      $color-volt-300
+    );
+  }
+}
+
+.chartBarEmpty {
+  background: rgba($color-white, 0.05);
+}
+
+.chartLabel {
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  color: $color-mist-500;
+}
+
+.chartLabelToday {
+  color: $color-volt-300;
+}
+
+.chartEmptyText {
+  margin-top: $space-4;
+  font-size: $font-size-sm;
+  text-align: center;
+  color: $color-mist-500;
+}
+
+.recentCard {
+  @include card;
+  @include animate-in(fade-up, $duration-slower);
+  overflow: hidden;
+
+  @include from-lg {
+    grid-column: span 3;
+  }
+}
+
+.recentHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-5 $space-5 0;
+
+  @include from-sm {
+    padding-inline: $space-6;
+  }
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-0-5;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-volt-300;
+  transition: color $duration-base $ease-in-out;
+
+  &:hover {
+    color: $color-volt-400;
+  }
+}
+
+.viewAllIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.recentSkeletons {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-4;
+
+  @include from-sm {
+    padding: $space-5;
+  }
+}
+
+.recentSkeleton {
+  height: $recent-skeleton-height;
+}
+
+.recentList {
+  margin-top: $space-3;
+  padding: 0 $space-2 $space-2;
+
+  @include from-sm {
+    padding-inline: $space-3;
+  }
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-2;
+  border-radius: $radius-2xl;
+  transition: background-color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-white, 0.03);
+  }
+
+  @include from-sm {
+    padding-inline: $space-3;
+  }
+}
+
+.recentItem + .recentItem {
+  border-top: $border-width solid $color-line;
+}
+
+.recentBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.recentName {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+  @include truncate;
+}
+
+.recentDate {
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+  @include truncate;
+}
+
+.recentStats {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $space-1-5;
+}
+
+.pill {
+  padding: $space-1 $space-2-5;
+  border-radius: $radius-full;
+  background: $surface-hover;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-mist-300;
+  white-space: nowrap;
+}
+
+.pillCalories {
+  display: none;
+
+  @include from-sm {
+    display: inline;
+  }
+}
+
+.emptyLink {
+  display: inline-flex;
+  height: $control-height-sm;
+  align-items: center;
+  gap: $space-1-5;
+  padding-inline: $space-4;
+  border-radius: $radius-full;
+  background: $color-volt-400;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-ink-950;
+  transition: background-color $duration-base $ease-in-out;
+
+  &:hover {
+    background: $color-volt-300;
+  }
+}
+
+.emptyLinkIcon {
+  width: $icon-size-xs;
+  height: $icon-size-xs;
+}
+
+.errorCard {
+  @include card;
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.errorInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  padding-block: $space-8;
+  text-align: center;
+}
+
+.errorIconBadge {
+  display: grid;
+  width: $space-12;
+  height: $space-12;
+  place-items: center;
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+}
+
+.errorIcon {
+  width: $icon-size-lg;
+  height: $icon-size-lg;
+}
+
+.errorTitle {
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.errorText {
+  margin-top: $space-1;
+  font-size: $font-size-base;
+  color: $color-mist-400;
+}

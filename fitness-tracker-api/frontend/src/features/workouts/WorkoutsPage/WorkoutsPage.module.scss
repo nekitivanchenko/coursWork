@@ -1,0 +1,332 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include from-sm {
+    gap: $space-6;
+  }
+}
+
+.btnIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.btnIconSm {
+  width: $icon-size-xs;
+  height: $icon-size-xs;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.toolbarTop {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  @include from-sm {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: $space-4;
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+  color: $color-mist-500;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: $control-height-md;
+  padding: 0 $space-11;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-2xl;
+  background: rgba($color-ink-900, 0.7);
+  color: $color-white;
+  font-size: $font-size-base;
+  outline: none;
+  transition:
+    border-color $duration-base $ease-in-out,
+    box-shadow $duration-base $ease-in-out;
+
+  &::placeholder {
+    color: $color-mist-500;
+  }
+
+  &:focus {
+    border-color: rgba($color-volt-400, 0.7);
+    box-shadow: 0 0 0 $border-width-avatar rgba($color-volt-400, 0.1);
+  }
+}
+
+.clearSearch {
+  position: absolute;
+  top: 50%;
+  right: $space-2;
+  display: grid;
+  width: $space-8;
+  height: $space-8;
+  place-items: center;
+  border-radius: $radius-md;
+  color: $color-mist-500;
+  transform: translateY(-50%);
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-white, 0.05);
+    color: $color-white;
+  }
+}
+
+.clearIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.countBadge {
+  align-self: flex-start;
+
+  @include from-sm {
+    align-self: auto;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: $space-2;
+  margin-inline: -$space-1;
+  padding: 0 $space-1 $space-0-5;
+  overflow-x: auto;
+  @include no-scrollbar;
+
+  @include from-sm {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+.filter {
+  height: $control-height-sm;
+  flex-shrink: 0;
+  padding-inline: $space-3-5;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-full;
+  background: $surface-glass;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-mist-300;
+  transition:
+    background-color $duration-base $ease-in-out,
+    border-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    border-color: rgba($color-white, 0.2);
+    color: $color-white;
+  }
+}
+
+.filterActive {
+  border-color: rgba($color-volt-400, 0.5);
+  background: $color-volt-400;
+  color: $color-ink-950;
+
+  &:hover {
+    border-color: rgba($color-volt-400, 0.5);
+    background: $color-volt-300;
+    color: $color-ink-950;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  transition: opacity $duration-base $ease-in-out;
+}
+
+.listPending {
+  opacity: 0.6;
+}
+
+.skeletonItem {
+  height: $workout-skeleton-height;
+}
+
+.workoutCard {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3-5;
+  transition: border-color $duration-base $ease-in-out;
+
+  &:hover {
+    border-color: $color-line-strong;
+  }
+
+  @include from-sm {
+    padding: $space-4;
+  }
+}
+
+.workoutBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.workoutName {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  @include truncate;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-1 $space-3;
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+}
+
+.metaIcon {
+  width: $icon-size-xs;
+  height: $icon-size-xs;
+}
+
+.flameIcon {
+  color: $color-orange-400;
+}
+
+.deleteButton {
+  display: grid;
+  flex-shrink: 0;
+  width: $control-height-sm;
+  height: $control-height-sm;
+  place-items: center;
+  border-radius: $radius-xl;
+  color: $color-mist-500;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-coral-400, 0.1);
+    color: $color-coral-300;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.deleteIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.formGrid {
+  display: grid;
+  gap: $space-4;
+
+  @include from-sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.formError {
+  padding: $space-2-5 $space-3-5;
+  border: $border-width solid rgba($color-coral-400, 0.25);
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-coral-300;
+}
+
+.cancelButton {
+  @include from-sm {
+    margin-right: auto;
+  }
+}
+
+.errorCard {
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.errorInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  padding-block: $space-8;
+  text-align: center;
+}
+
+.errorIconBadge {
+  display: grid;
+  width: $space-12;
+  height: $space-12;
+  place-items: center;
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+}
+
+.errorIcon {
+  width: $icon-size-lg;
+  height: $icon-size-lg;
+}
+
+.errorTitle {
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.errorText {
+  margin-top: $space-1;
+  font-size: $font-size-base;
+  color: $color-mist-400;
+}

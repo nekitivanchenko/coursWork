@@ -27,9 +27,9 @@ public class UserService implements UserServiceInterface {
     private final UserMapper userMapper;
 
     public UserResponseDTO register(UserRequestDTO request) {
-        if (userRepository.existsByUsername(request.getUsername())) 
+        if (userRepository.existsByUsername(request.getUsername()))
             throw new RuntimeException("Username exists");
-        if (userRepository.existsByEmail(request.getEmail())) 
+        if (userRepository.existsByEmail(request.getEmail()))
             throw new RuntimeException("Email exists");
 
         MyUser user = userMapper.toEntity(request);
@@ -37,11 +37,11 @@ public class UserService implements UserServiceInterface {
 
         return userMapper.toResponse(userRepository.save(user));
     }
-    
+
     public List<UserResponseDTO> getAll() {
         return userMapper.toResponseList(userRepository.findAll());
     }
-    
+
     public UserResponseDTO getById(Long id) {
         return userMapper.toResponse(userRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("User not found")));
@@ -62,9 +62,9 @@ public class UserService implements UserServiceInterface {
         }
         throw new AuthenticationException("Invalid refresh token");
     }
-    
+
     public void delete(Long id) {
-        if (!userRepository.existsById(id)) 
+        if (!userRepository.existsById(id))
             throw new RuntimeException("User not found");
         userRepository.deleteById(id);
     }

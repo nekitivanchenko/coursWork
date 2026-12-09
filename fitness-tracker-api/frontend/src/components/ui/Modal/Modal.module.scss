@@ -1,0 +1,147 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include from-sm {
+    align-items: center;
+    padding: $space-4;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba($color-ink-950, 0.8);
+  backdrop-filter: blur($blur-sm);
+  animation: fade-in $duration-slower $ease-out both;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: $modal-max-height;
+  overflow: hidden;
+  border: $border-width solid $color-line;
+  border-radius: $radius-4xl $radius-4xl 0 0;
+  background: $color-ink-900;
+  box-shadow: $shadow-sheet;
+  animation: sheet-up $duration-sheet $ease-out both;
+
+  @include from-sm {
+    max-height: $modal-max-height-sm;
+    border-radius: $radius-3xl;
+    animation: scale-in $duration-scale $ease-out both;
+  }
+}
+
+.sm {
+  @include from-sm {
+    max-width: $modal-max-width-sm;
+  }
+}
+
+.md {
+  @include from-sm {
+    max-width: $modal-max-width-md;
+  }
+}
+
+.lg {
+  @include from-sm {
+    max-width: $modal-max-width-lg;
+  }
+}
+
+.xl {
+  @include from-sm {
+    max-width: $modal-max-width-xl;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-5 $space-5 0;
+
+  @include from-sm {
+    padding-inline: $space-6;
+  }
+}
+
+.heading {
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+}
+
+.description {
+  margin-top: $space-1;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-400;
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  width: $control-height-sm;
+  height: $control-height-sm;
+  place-items: center;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-full;
+  background: $surface-glass;
+  color: $color-mist-400;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: $surface-active;
+    color: $color-white;
+  }
+}
+
+.closeIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.body {
+  margin-top: $space-4;
+  padding: 0 $space-5 $space-5;
+  overflow-y: auto;
+
+  @include from-sm {
+    padding-inline: $space-6;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: $space-2;
+  margin-top: auto;
+  padding: $space-4 $space-5;
+  border-top: $border-width solid $color-line;
+  @include safe-bottom;
+
+  @include from-sm {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-inline: $space-6;
+    padding-bottom: $space-5;
+  }
+}

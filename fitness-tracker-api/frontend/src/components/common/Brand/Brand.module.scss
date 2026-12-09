@@ -1,0 +1,60 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  background: $color-volt-400;
+  color: $color-ink-950;
+  box-shadow: $shadow-glow;
+}
+
+.regular {
+  width: $space-10;
+  height: $space-10;
+  border-radius: $radius-2xl;
+}
+
+.compact {
+  width: $control-height-sm;
+  height: $control-height-sm;
+  border-radius: $radius-xl;
+}
+
+.icon {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.iconCompact {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: block;
+  font-size: $font-size-base;
+  font-weight: $font-weight-extrabold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+}
+
+.subtitle {
+  display: block;
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $brand-letter-spacing;
+  text-transform: uppercase;
+  color: $color-volt-400;
+}

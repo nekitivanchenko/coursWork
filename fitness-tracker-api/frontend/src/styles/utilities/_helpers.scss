@@ -1,0 +1,137 @@
+@use 'abstracts' as *;
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY($anim-offset-sm);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale($anim-scale-start) translateY($anim-offset-xs);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -$anim-float-offset, 0);
+  }
+}
+
+.u-fade-in {
+  animation: fade-in $duration-slower $ease-out both;
+}
+
+.u-fade-up {
+  animation: fade-up $duration-slower $ease-out both;
+}
+
+.u-scale-in {
+  animation: scale-in $duration-scale $ease-out both;
+}
+
+.u-sheet-up {
+  animation: sheet-up $duration-sheet $ease-out both;
+}
+
+.u-spin {
+  animation: spin $duration-spin $ease-linear infinite;
+}
+
+.u-pulse {
+  animation: pulse $duration-pulse $ease-in-out infinite;
+}
+
+.u-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    $skeleton-base,
+    $skeleton-highlight,
+    $skeleton-base
+  );
+  background-size: 200% 100%;
+  animation: shimmer $duration-shimmer $ease-linear infinite;
+}
+
+.card {
+  @include card;
+}
+
+.u-sr-only {
+  @include sr-only;
+}
+
+.u-truncate {
+  @include truncate;
+}
+
+.u-no-scrollbar {
+  @include no-scrollbar;
+}
+
+.u-pb-safe {
+  @include safe-bottom;
+}
+
+.u-pt-safe {
+  @include safe-top;
+}

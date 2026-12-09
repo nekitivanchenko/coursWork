@@ -19,7 +19,7 @@ import java.util.List;
 
 @Tag(name = "Users", description = "User management API")
 public interface UserControllerDocs {
-    
+
     @Operation(
             summary = "Register new user",
             description = "Create a new user account"

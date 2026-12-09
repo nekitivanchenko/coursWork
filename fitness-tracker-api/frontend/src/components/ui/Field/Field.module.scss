@@ -1,0 +1,131 @@
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: $space-1-5;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  color: $color-mist-400;
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: $control-height-lg;
+  padding: 0 $space-4;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-2xl;
+  background: rgba($color-ink-900, 0.7);
+  color: $color-white;
+  font-size: $font-size-base;
+  outline: none;
+  transition:
+    border-color $duration-base $ease-in-out,
+    box-shadow $duration-base $ease-in-out,
+    background-color $duration-base $ease-in-out;
+
+  &::placeholder {
+    color: $color-mist-500;
+  }
+
+  &:focus {
+    border-color: rgba($color-volt-400, 0.7);
+    box-shadow: 0 0 0 $border-width-avatar rgba($color-volt-400, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.hasIcon {
+  padding-left: $space-11;
+}
+
+.hasReveal {
+  padding-right: $space-12;
+}
+
+.invalid {
+  border-color: rgba($color-coral-400, 0.6);
+
+  &:focus {
+    border-color: $color-coral-400;
+    box-shadow: 0 0 0 $border-width-avatar rgba($color-coral-400, 0.1);
+  }
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: $space-4;
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+  color: $color-mist-500;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: $space-2;
+  display: grid;
+  width: $control-height-sm;
+  height: $control-height-sm;
+  place-items: center;
+  border-radius: $radius-md;
+  color: $color-mist-500;
+  transform: translateY(-50%);
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-white, 0.05);
+    color: $color-mist-200;
+  }
+}
+
+.revealIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.select {
+  appearance: none;
+  padding-right: $space-10;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: $space-3-5;
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+  color: $color-mist-500;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hintText {
+  margin-top: $space-1-5;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+}
+
+.errorText {
+  margin-top: $space-1-5;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-coral-300;
+}

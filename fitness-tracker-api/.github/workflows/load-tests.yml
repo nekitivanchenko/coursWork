@@ -1,0 +1,42 @@
+name: Load tests (Gatling)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+  push:
+    paths:
+      - "src/test/java/**/loadTest/**"
+      - "src/test/resources/application-loadtest.yaml"
+      - "scripts/run-load-tests.ps1"
+      - "pom.xml"
+      - ".github/workflows/load-tests.yml"
+
+jobs:
+  gatling:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Baseline load test (must pass)
+        shell: pwsh
+        run: ./scripts/run-load-tests.ps1
+
+      - name: Stress test (capacity probe, allowed to fail)
+        shell: pwsh
+        continue-on-error: true
+        run: ./scripts/run-load-tests.ps1 -Stress
+
+      - name: Upload Gatling reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatling-reports
+          path: target/gatling
+          retention-days: 14

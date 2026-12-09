@@ -10,10 +10,10 @@ import java.util.List;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface WorkoutMapper {
-    
+
     WorkoutResponseDTO toResponse(Workout workout);
-    
+
     Workout toEntity(WorkoutRequestDTO request);
-    
+
     List<WorkoutResponseDTO> toResponseList(List<Workout> workouts);
 }

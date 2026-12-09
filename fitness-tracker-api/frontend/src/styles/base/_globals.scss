@@ -1,0 +1,100 @@
+@use 'abstracts' as *;
+
+:root {
+  color-scheme: dark;
+
+  --color-ink-950: #{$color-ink-950};
+  --color-ink-900: #{$color-ink-900};
+  --color-ink-800: #{$color-ink-800};
+  --color-ink-700: #{$color-ink-700};
+  --color-line: #{$color-line};
+  --color-line-strong: #{$color-line-strong};
+  --color-mist-500: #{$color-mist-500};
+  --color-mist-400: #{$color-mist-400};
+  --color-mist-300: #{$color-mist-300};
+  --color-mist-200: #{$color-mist-200};
+  --color-volt-400: #{$color-volt-400};
+  --color-volt-300: #{$color-volt-300};
+  --color-coral-400: #{$color-coral-400};
+  --color-coral-300: #{$color-coral-300};
+
+  --shadow-glow: #{$shadow-glow};
+  --shadow-card: #{$shadow-card};
+}
+
+html {
+  scroll-behavior: smooth;
+
+  &:focus-within {
+    scroll-padding-top: $space-20;
+  }
+}
+
+body {
+  min-height: $viewport-height;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-mist-300;
+  background-color: $color-ink-950;
+  background-image: $body-background;
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $color-white;
+}
+
+::selection {
+  background: $color-volt-400;
+  color: $color-ink-950;
+}
+
+:focus-visible {
+  outline: $border-width-thick solid $color-volt-400;
+  outline-offset: $border-width-thick;
+}
+
+input[type='number'] {
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+::-webkit-scrollbar {
+  width: $scrollbar-size;
+  height: $scrollbar-size;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: $border-width-thick solid $color-ink-950;
+  border-radius: $radius-full;
+  background: $color-ink-500;
+
+  &:hover {
+    background: $color-line-strong;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

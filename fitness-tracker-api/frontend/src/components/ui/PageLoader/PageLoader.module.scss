@@ -1,0 +1,13 @@
+.loader {
+  display: flex;
+  min-height: $viewport-height;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: $icon-size-lg;
+  height: $icon-size-lg;
+  color: $color-volt-400;
+  animation: spin 1s $ease-linear infinite;
+}

@@ -1,0 +1,108 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  @include card;
+  @include animate-in(fade-up, $duration-slower);
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: -$space-12;
+  right: -$space-10;
+  width: $space-8 * 4;
+  height: $space-8 * 4;
+  border-radius: $radius-full;
+  background: rgba($color-volt-400, 0.05);
+  filter: blur($blur-lg);
+  transition: background-color $duration-slower $ease-in-out;
+  pointer-events: none;
+
+  .card:hover & {
+    background: rgba($color-volt-400, 0.1);
+  }
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.info {
+  min-width: 0;
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  color: $color-mist-500;
+  @include truncate;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: $space-1-5;
+  margin-top: $space-3;
+}
+
+.value {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+
+  @include from-sm {
+    font-size: $font-size-4xl;
+  }
+}
+
+.unit {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-mist-400;
+}
+
+.hint {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+}
+
+.iconBadge {
+  display: grid;
+  flex-shrink: 0;
+  width: $space-11;
+  height: $space-11;
+  place-items: center;
+  border-radius: $radius-2xl;
+}
+
+.icon {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.volt {
+  background: rgba($color-volt-400, 0.1);
+  color: $color-volt-300;
+}
+
+.orange {
+  background: rgba($color-orange-400, 0.1);
+  color: $color-orange-300;
+}
+
+.sky {
+  background: rgba($color-sky-400, 0.1);
+  color: $color-sky-300;
+}

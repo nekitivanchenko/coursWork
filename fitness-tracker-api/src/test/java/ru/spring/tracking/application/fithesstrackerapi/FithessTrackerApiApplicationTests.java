@@ -10,5 +10,4 @@ class FithessTrackerApiApplicationTests {
     void contextLoads() {
     }
 
-
 }

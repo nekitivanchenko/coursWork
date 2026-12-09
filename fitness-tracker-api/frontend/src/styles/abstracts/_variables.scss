@@ -1,0 +1,269 @@
+$color-ink-950: #070b0a;
+$color-ink-900: #0b1210;
+$color-ink-800: #111a17;
+$color-ink-700: #17221e;
+$color-ink-600: #1e2c27;
+$color-ink-500: #283a33;
+
+$color-line: #1b2723;
+$color-line-strong: #2a3b35;
+
+$color-mist-500: #64786f;
+$color-mist-400: #8ba096;
+$color-mist-300: #b6c7bf;
+$color-mist-200: #d7e3dd;
+$color-mist-100: #edf3f0;
+
+$color-volt-300: #dcff86;
+$color-volt-400: #c6f851;
+$color-volt-500: #aee63a;
+
+$color-coral-300: #ffa3a3;
+$color-coral-400: #ff7d7d;
+$color-coral-500: #f45858;
+
+$color-emerald-300: #6ee7b7;
+$color-emerald-400: #34d399;
+$color-sky-300: #7dd3fc;
+$color-sky-400: #38bdf8;
+$color-violet-300: #c4b5fd;
+$color-violet-400: #a78bfa;
+$color-amber-300: #fcd34d;
+$color-amber-400: #fbbf24;
+$color-orange-300: #fdba74;
+$color-orange-400: #fb923c;
+$color-rose-300: #fda4af;
+$color-rose-400: #fb7185;
+$color-cyan-300: #67e8f9;
+$color-cyan-400: #22d3ee;
+$color-teal-300: #5eead4;
+$color-teal-400: #2dd4bf;
+$color-lime-300: #bef264;
+$color-lime-400: #a3e635;
+$color-fuchsia-300: #f0abfc;
+$color-fuchsia-400: #e879f9;
+$color-pink-300: #f9a8d4;
+$color-pink-400: #f472b6;
+$color-red-300: #fca5a5;
+$color-red-400: #f87171;
+
+$color-white: #ffffff;
+$color-black: #000000;
+$color-transparent: transparent;
+
+$font-family-base:
+  'Manrope',
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  'Helvetica Neue',
+  Arial,
+  sans-serif;
+
+$font-size-2xs: 0.625rem;
+$font-size-xs: 0.6875rem;
+$font-size-sm: 0.75rem;
+$font-size-base: 0.875rem;
+$font-size-md: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+$font-size-4xl: 2.25rem;
+$font-size-5xl: 3rem;
+$font-size-6xl: 3.75rem;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+$line-height-none: 1;
+$line-height-tight: 1.05;
+$line-height-snug: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.6;
+
+$letter-spacing-tight: -0.02em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.08em;
+$letter-spacing-wider: 0.14em;
+$letter-spacing-widest: 0.24em;
+
+$space-0: 0;
+$space-px: 1px;
+$space-0-5: 0.125rem;
+$space-1: 0.25rem;
+$space-1-5: 0.375rem;
+$space-2: 0.5rem;
+$space-2-5: 0.625rem;
+$space-3: 0.75rem;
+$space-3-5: 0.875rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-7: 1.75rem;
+$space-8: 2rem;
+$space-9: 2.25rem;
+$space-10: 2.5rem;
+$space-11: 2.75rem;
+$space-12: 3rem;
+$space-14: 3.5rem;
+$space-16: 4rem;
+$space-20: 5rem;
+
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-xl: 1.25rem;
+$radius-2xl: 1.5rem;
+$radius-3xl: 1.75rem;
+$radius-4xl: 2rem;
+$radius-full: 9999px;
+
+$shadow-sm: 0 1px 2px rgba($color-black, 0.35);
+$shadow-md: 0 8px 24px -12px rgba($color-black, 0.7);
+$shadow-xl: 0 24px 48px -24px rgba($color-black, 0.85);
+$shadow-2xl: 0 25px 50px -12px rgba($color-black, 0.7);
+$shadow-card: 0 30px 60px -40px rgba($color-black, 0.95);
+$shadow-glow: 0 18px 60px -20px rgba($color-volt-400, 0.55);
+$shadow-sheet: 0 -24px 90px -30px rgba($color-black, 0.95);
+
+$z-base: 0;
+$z-header: 30;
+$z-sidebar: 40;
+$z-modal: 200;
+$z-session: 250;
+$z-toast: 300;
+
+$sidebar-width: 264px;
+$content-max-width: 72rem;
+$auth-card-max-width: 430px;
+$mobile-nav-max-width: 32rem;
+$toast-width: 380px;
+$toast-offset: 1.5rem;
+$modal-max-height: 90dvh;
+$modal-max-height-sm: 85dvh;
+
+$viewport-height: 100dvh;
+$viewport-height-half: 50dvh;
+
+$blob-size: 460px;
+$blob-size-secondary: 420px;
+$blob-top-offset: 208px;
+$blob-right-offset: 160px;
+$blob-left-offset: 192px;
+$blob-bottom-offset: -15%;
+$blur-glow: 130px;
+$auth-grid-columns: 1.05fr minmax(0, $auth-card-max-width);
+$panel-max-width: 28rem;
+
+$prose-max-width: 36rem;
+$prose-max-width-sm: 32rem;
+$prose-max-width-xs: 24rem;
+$modal-max-width-sm: 28rem;
+$modal-max-width-md: 32rem;
+$modal-max-width-lg: 42rem;
+$modal-max-width-xl: 56rem;
+
+$cover-height: 112px;
+$stat-card-height: 116px;
+$recent-skeleton-height: 56px;
+$workout-skeleton-height: 74px;
+$selected-file-max-width: 240px;
+$scrollbar-size: 10px;
+$brand-letter-spacing: 0.28em;
+$role-letter-spacing: 0.16em;
+
+$duration-instant: 80ms;
+$duration-fast: 150ms;
+$duration-base: 200ms;
+$duration-slow: 300ms;
+$duration-slower: 500ms;
+$duration-shimmer: 1600ms;
+$duration-scale: 250ms;
+$duration-sheet: 350ms;
+$duration-spin: 1s;
+$duration-pulse: 2s;
+
+$anim-offset-sm: 14px;
+$anim-offset-xs: 6px;
+$anim-scale-start: 0.96;
+$anim-float-offset: 18px;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: ease-in-out;
+$ease-linear: linear;
+
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+$control-height-sm: 2.25rem;
+$control-height-md: 2.75rem;
+$control-height-lg: 3rem;
+$touch-target: 2.75rem;
+
+$border-width: 1px;
+$border-width-thick: 2px;
+$border-width-avatar: 4px;
+
+$blur-sm: 4px;
+$blur-md: 12px;
+$blur-lg: 24px;
+
+$avatar-size-sidebar: 2.25rem;
+$avatar-size-profile: 5rem;
+$icon-badge-sm: 2.25rem;
+$icon-badge-md: 2.5rem;
+$icon-badge-lg: 2.75rem;
+$icon-badge-xl: 3rem;
+$icon-size-xs: 0.875rem;
+$icon-size-sm: 1rem;
+$icon-size-md: 1.25rem;
+$icon-size-lg: 1.5rem;
+$icon-size-xl: 2rem;
+
+$chart-height: 11rem;
+$bar-min-height: 5%;
+$bar-min-ratio: 10;
+$skeleton-base: rgba($color-white, 0.04);
+$skeleton-highlight: rgba($color-white, 0.09);
+$grid-cell: 44px;
+$grid-line: rgba($color-white, 0.035);
+$surface-glass: rgba($color-white, 0.03);
+$surface-glass-strong: rgba($color-white, 0.07);
+$surface-hover: rgba($color-white, 0.04);
+$surface-active: rgba($color-white, 0.08);
+
+$gradient-auth-glow: radial-gradient(
+  circle,
+  rgba($color-volt-400, 0.1),
+  $color-transparent 70%
+);
+$gradient-profile-cover: linear-gradient(
+  135deg,
+  rgba($color-volt-400, 0.25),
+  rgba($color-emerald-400, 0.1) 50%,
+  $color-transparent
+);
+$gradient-media-overlay: linear-gradient(
+  to top,
+  rgba($color-ink-950, 0.7),
+  $color-transparent
+);
+$body-background:
+  radial-gradient(
+    1100px 520px at 100% -10%,
+    rgba($color-volt-400, 0.09),
+    $color-transparent 62%
+  ),
+  radial-gradient(
+    900px 480px at -10% 5%,
+    rgba(72, 187, 157, 0.07),
+    $color-transparent 58%
+  );

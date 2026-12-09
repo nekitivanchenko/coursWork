@@ -26,7 +26,7 @@ import java.util.List;
 
 @Tag(name = "Progress Media", description = "Progress media file management API")
 public interface ProgressMediaControllerDocs {
-    
+
     @Operation(
             summary = "Filter media files",
             description = "Search media files with filters and pagination"

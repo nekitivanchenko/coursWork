@@ -1,0 +1,168 @@
+.viewport {
+  position: fixed;
+  inset-inline: $space-3;
+  bottom: $space-20;
+  z-index: $z-toast;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $space-3;
+  pointer-events: none;
+
+  @include from-sm {
+    inset-inline: auto $toast-offset;
+    bottom: $toast-offset;
+    width: $toast-width;
+  }
+}
+
+.toast {
+  overflow: hidden;
+  border: $border-width solid $color-line;
+  border-radius: $radius-2xl;
+  background: rgba($color-ink-800, 0.95);
+  box-shadow: $shadow-2xl;
+  backdrop-filter: blur($blur-lg);
+  transition:
+    opacity $duration-slow $ease-out,
+    transform $duration-slow $ease-out;
+  pointer-events: auto;
+}
+
+.toastExiting {
+  opacity: 0;
+  transform: translateX($space-6);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4;
+}
+
+.accent {
+  display: grid;
+  flex-shrink: 0;
+  width: $control-height-sm;
+  height: $control-height-sm;
+  place-items: center;
+  border: $border-width solid $color-transparent;
+  border-radius: $radius-xl;
+}
+
+.accentIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.accentSuccess {
+  border-color: rgba($color-emerald-400, 0.2);
+  background: rgba($color-emerald-400, 0.1);
+  color: $color-emerald-300;
+}
+
+.accentError {
+  border-color: rgba($color-coral-400, 0.2);
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+}
+
+.accentWarning {
+  border-color: rgba($color-amber-400, 0.2);
+  background: rgba($color-amber-400, 0.1);
+  color: $color-amber-300;
+}
+
+.accentInfo {
+  border-color: rgba($color-sky-400, 0.2);
+  background: rgba($color-sky-400, 0.1);
+  color: $color-sky-300;
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+}
+
+.message {
+  margin-top: $space-0-5;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-300;
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  width: $space-7;
+  height: $space-7;
+  place-items: center;
+  border-radius: $radius-sm;
+  color: $color-mist-500;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    background: rgba($color-white, 0.05);
+    color: $color-white;
+  }
+}
+
+.closeIcon {
+  width: $icon-size-xs;
+  height: $icon-size-xs;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  border-top: $border-width solid $color-line;
+}
+
+.action {
+  padding: $space-1-5 $space-3-5;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+}
+
+.actionPrimary {
+  background: $color-volt-400;
+  color: $color-ink-950;
+
+  &:hover {
+    background: $color-volt-300;
+  }
+}
+
+.actionSecondary {
+  border: $border-width solid $color-line-strong;
+  background: $surface-hover;
+  color: $color-mist-200;
+
+  &:hover {
+    background: $surface-active;
+  }
+}
+
+.actionDanger {
+  background: rgba($color-coral-400, 0.9);
+  color: $color-ink-950;
+
+  &:hover {
+    background: $color-coral-400;
+  }
+}

@@ -1,0 +1,348 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include from-sm {
+    gap: $space-6;
+  }
+}
+
+.btnIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.layout {
+  display: grid;
+  gap: $space-4;
+
+  @include from-lg {
+    grid-template-columns: repeat(5, 1fr);
+    gap: $space-6;
+  }
+}
+
+.profileCard {
+  overflow: hidden;
+
+  @include from-lg {
+    grid-column: span 2;
+  }
+}
+
+.profileCover {
+  position: relative;
+  height: $cover-height;
+  overflow: hidden;
+  background: $gradient-profile-cover;
+}
+
+.coverGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  @include grid-pattern;
+  mask-image: linear-gradient(to bottom, $color-black 55%, $color-transparent 100%);
+}
+
+.coverGlow {
+  position: absolute;
+  top: -$space-10;
+  right: -$space-6;
+  width: $space-8 * 4;
+  height: $space-8 * 4;
+  border-radius: $radius-full;
+  background: rgba($color-volt-400, 0.2);
+  filter: blur($blur-lg);
+}
+
+.profileBody {
+  padding: 0 $space-5 $space-6;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -$space-10;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: $avatar-size-profile;
+  height: $avatar-size-profile;
+  place-items: center;
+  border: $border-width-avatar solid $color-ink-800;
+  border-radius: $radius-3xl;
+  background: $color-ink-700;
+  box-shadow: $shadow-xl;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-extrabold;
+  color: $color-volt-300;
+}
+
+.avatarSkeletonIcon {
+  width: $space-8;
+  height: $space-8;
+  color: $color-mist-400;
+  animation: pulse 2s $ease-in-out infinite;
+}
+
+.profileName {
+  max-width: 100%;
+  margin-top: $space-3;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+  @include truncate;
+}
+
+.profileEmail {
+  max-width: 100%;
+  margin-top: $space-0-5;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+  @include truncate;
+}
+
+.roleBadge {
+  margin-top: $space-3;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include from-lg {
+    grid-column: span 3;
+    gap: $space-6;
+  }
+}
+
+.card {
+  @include card;
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.cardTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+}
+
+.statsCard,
+.detailsCard {
+
+  @include card;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-2;
+  margin-top: $space-4;
+
+  @include from-sm {
+    gap: $space-3;
+  }
+}
+
+.stat {
+  padding: $space-3;
+  border: $border-width solid $color-line;
+  border-radius: $radius-2xl;
+  background: rgba($color-white, 0.02);
+  text-align: center;
+}
+
+.statIconBadge {
+  display: grid;
+  width: $space-9;
+  height: $space-9;
+  margin-inline: auto;
+  place-items: center;
+  border-radius: $radius-xl;
+}
+
+.statIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.toneVolt {
+  background: rgba($color-volt-400, 0.1);
+  color: $color-volt-300;
+}
+
+.toneOrange {
+  background: rgba($color-orange-400, 0.1);
+  color: $color-orange-300;
+}
+
+.toneSky {
+  background: rgba($color-sky-400, 0.1);
+  color: $color-sky-300;
+}
+
+.statSkeleton {
+  width: $space-12;
+  height: $space-6;
+  margin: $space-2 auto 0;
+}
+
+.statValue {
+  margin-top: $space-2;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+}
+
+.statLabel {
+  margin-top: $space-0-5;
+  font-size: $font-size-2xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-mist-500;
+}
+
+.detailsList {
+  margin-top: $space-3;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding-block: $space-2-5;
+}
+
+.detailRow + .detailRow {
+  border-top: $border-width solid $color-line;
+}
+
+.detailTerm {
+  flex-shrink: 0;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+}
+
+.detailValue {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+  @include truncate;
+}
+
+.detailValueRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.detailNote {
+  display: none;
+  font-size: $font-size-sm;
+  color: $color-mist-500;
+
+  @include from-sm {
+    display: inline;
+  }
+}
+
+.dangerCard {
+  border-color: rgba($color-coral-400, 0.2);
+  padding: $space-5;
+
+  @include from-sm {
+    padding: $space-6;
+  }
+}
+
+.dangerRow {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include from-sm {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dangerInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+}
+
+.dangerIconBadge {
+  display: grid;
+  flex-shrink: 0;
+  width: $icon-badge-md;
+  height: $icon-badge-md;
+  place-items: center;
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+}
+
+.dangerIcon {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.dangerTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+}
+
+.dangerText {
+  max-width: $prose-max-width-sm;
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  color: $color-mist-500;
+}
+
+.dangerButton {
+  flex-shrink: 0;
+}
+
+.cancelButton {
+  @include from-sm {
+    margin-right: auto;
+  }
+}
+
+.modalWarning {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  border: $border-width solid rgba($color-coral-400, 0.2);
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-coral-300;
+}
+
+.modalWarningIcon {
+  flex-shrink: 0;
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+  margin-top: $space-0-5;
+}

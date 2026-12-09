@@ -24,7 +24,7 @@ import java.util.List;
 
 @Tag(name = "Workouts", description = "Workout management API")
 public interface WorkoutControllerDocs {
-    
+
     @Operation(
             summary = "Filter workouts",
             description = "Search workouts with filters and pagination"

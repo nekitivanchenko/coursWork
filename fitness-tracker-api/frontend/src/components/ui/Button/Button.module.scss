@@ -1,0 +1,115 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  border-radius: $radius-full;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color $duration-base $ease-in-out,
+    border-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out,
+    transform $duration-fast $ease-in-out,
+    box-shadow $duration-base $ease-in-out;
+  @include focus-ring(rgba($color-volt-400, 0.7));
+
+  &:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.primary {
+  background: $color-volt-400;
+  color: $color-ink-950;
+  box-shadow: $shadow-glow;
+
+  &:not(:disabled):hover {
+    background: $color-volt-300;
+  }
+}
+
+.secondary {
+  border: $border-width solid $color-line-strong;
+  background: $surface-glass;
+  color: $color-mist-200;
+
+  &:not(:disabled):hover {
+    border-color: rgba($color-white, 0.2);
+    background: $surface-glass-strong;
+    color: $color-white;
+  }
+}
+
+.ghost {
+  color: $color-mist-400;
+
+  &:not(:disabled):hover {
+    background: rgba($color-white, 0.05);
+    color: $color-white;
+  }
+}
+
+.danger {
+  border: $border-width solid rgba($color-coral-400, 0.3);
+  background: rgba($color-coral-400, 0.1);
+  color: $color-coral-300;
+
+  &:not(:disabled):hover {
+    background: rgba($color-coral-400, 0.2);
+    color: $color-coral-400;
+  }
+}
+
+.soft {
+  background: rgba($color-volt-400, 0.1);
+  color: $color-volt-300;
+
+  &:not(:disabled):hover {
+    background: rgba($color-volt-400, 0.2);
+  }
+}
+
+.sm {
+  height: $control-height-sm;
+  padding-inline: $space-3-5;
+  font-size: $font-size-sm;
+}
+
+.md {
+  height: $control-height-md;
+  padding-inline: $space-5;
+  font-size: $font-size-base;
+}
+
+.lg {
+  height: $control-height-lg;
+  padding-inline: $space-6;
+  font-size: $font-size-base;
+
+  @include from-sm {
+    font-size: $font-size-md;
+  }
+}
+
+.icon {
+  width: $control-height-md;
+  height: $control-height-md;
+  padding: 0;
+}
+
+.loaderIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}
+
+.spin {
+  animation: spin 1s $ease-linear infinite;
+}

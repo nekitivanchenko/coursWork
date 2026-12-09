@@ -1,0 +1,92 @@
+.badge {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: $radius-xl;
+}
+
+.sm {
+  width: $icon-badge-sm;
+  height: $icon-badge-sm;
+  border-radius: $radius-md;
+}
+
+.md {
+  width: $icon-badge-md;
+  height: $icon-badge-md;
+}
+
+.icon {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.toneRose {
+  background: rgba($color-rose-400, 0.1);
+  color: $color-rose-300;
+}
+
+.toneVolt {
+  background: rgba($color-volt-400, 0.1);
+  color: $color-volt-300;
+}
+
+.toneViolet {
+  background: rgba($color-violet-400, 0.1);
+  color: $color-violet-300;
+}
+
+.toneFuchsia {
+  background: rgba($color-fuchsia-400, 0.1);
+  color: $color-fuchsia-300;
+}
+
+.toneAmber {
+  background: rgba($color-amber-400, 0.1);
+  color: $color-amber-300;
+}
+
+.toneSky {
+  background: rgba($color-sky-400, 0.1);
+  color: $color-sky-300;
+}
+
+.toneCyan {
+  background: rgba($color-cyan-400, 0.1);
+  color: $color-cyan-300;
+}
+
+.toneOrange {
+  background: rgba($color-orange-400, 0.1);
+  color: $color-orange-300;
+}
+
+.toneEmerald {
+  background: rgba($color-emerald-400, 0.1);
+  color: $color-emerald-300;
+}
+
+.toneTeal {
+  background: rgba($color-teal-400, 0.1);
+  color: $color-teal-300;
+}
+
+.toneLime {
+  background: rgba($color-lime-400, 0.1);
+  color: $color-lime-300;
+}
+
+.toneRed {
+  background: rgba($color-red-400, 0.1);
+  color: $color-red-300;
+}
+
+.tonePink {
+  background: rgba($color-pink-400, 0.1);
+  color: $color-pink-300;
+}
+
+.toneNeutral {
+  background: $surface-hover;
+  color: $color-mist-300;
+}

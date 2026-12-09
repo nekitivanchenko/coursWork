@@ -1,0 +1,290 @@
+.page {
+  position: relative;
+  min-height: $viewport-height;
+  overflow: hidden;
+}
+
+.blobTop {
+  position: absolute;
+  top: -$blob-top-offset;
+  right: -$blob-right-offset;
+  width: $blob-size;
+  height: $blob-size;
+  border-radius: $radius-full;
+  background: rgba($color-volt-400, 0.1);
+  filter: blur($blur-glow);
+  pointer-events: none;
+}
+
+.blobBottom {
+  position: absolute;
+  bottom: $blob-bottom-offset;
+  left: -$blob-left-offset;
+  width: $blob-size-secondary;
+  height: $blob-size-secondary;
+  border-radius: $radius-full;
+  background: rgba($color-emerald-400, 0.07);
+  filter: blur($blur-glow);
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  display: grid;
+  min-height: $viewport-height;
+  width: 100%;
+  max-width: $content-max-width;
+  align-items: center;
+  gap: $space-10;
+  margin-inline: auto;
+  padding: $space-8 $space-4;
+
+  @include from-sm {
+    padding-inline: $space-6;
+  }
+
+  @include from-lg {
+    grid-template-columns: $auth-grid-columns;
+    padding-inline: $space-10;
+  }
+}
+
+.hero {
+  display: none;
+
+  @include from-lg {
+    display: block;
+  }
+}
+
+.heroEyebrow {
+  margin-top: $space-14;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: $brand-letter-spacing;
+  text-transform: uppercase;
+  color: $color-volt-400;
+}
+
+.heroTitle {
+  max-width: $prose-max-width;
+  margin-top: $space-4;
+  font-size: $font-size-5xl;
+  font-weight: $font-weight-extrabold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  text-wrap: balance;
+  color: $color-white;
+
+  @include from-xl {
+    font-size: $font-size-6xl;
+  }
+}
+
+.heroText {
+  max-width: $panel-max-width;
+  margin-top: $space-5;
+  font-size: $font-size-md;
+  line-height: $line-height-relaxed;
+  color: $color-mist-400;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-top: $space-9;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.pointIcon {
+  display: grid;
+  flex-shrink: 0;
+  width: $space-10;
+  height: $space-10;
+  place-items: center;
+  border: $border-width solid $color-line-strong;
+  border-radius: $radius-2xl;
+  background: $surface-glass;
+  color: $color-volt-300;
+}
+
+.pointIconGlyph {
+  width: $icon-size-md;
+  height: $icon-size-md;
+}
+
+.pointText {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-mist-200;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: $panel-max-width;
+  margin-inline: auto;
+
+  @include from-lg {
+    max-width: none;
+  }
+}
+
+.mobileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-6;
+
+  @include from-lg {
+    display: none;
+  }
+}
+
+.mobileIntro {
+  margin-bottom: $space-5;
+
+  @include from-lg {
+    display: none;
+  }
+}
+
+.mobileTitle {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tight;
+  text-wrap: balance;
+  color: $color-white;
+}
+
+.mobileText {
+  margin-top: $space-1-5;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-400;
+}
+
+.languageRow {
+  display: none;
+
+  @include from-lg {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.card {
+  margin-top: 0;
+  padding: $space-6;
+  border: $border-width solid $color-line;
+  border-radius: $radius-4xl;
+  background: rgba($color-ink-800, 0.6);
+  box-shadow: $shadow-2xl;
+  backdrop-filter: blur($blur-lg);
+
+  @include from-sm {
+    padding: $space-8;
+  }
+
+  @include from-lg {
+    margin-top: $space-6;
+  }
+}
+
+.cardTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-white;
+
+  @include from-sm {
+    font-size: $font-size-2xl;
+  }
+}
+
+.cardText {
+  margin-top: $space-1-5;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-mist-400;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-1;
+  margin-top: $space-5;
+  padding: $space-1;
+  border: $border-width solid $color-line;
+  border-radius: $radius-full;
+  background: rgba($color-ink-900, 0.7);
+}
+
+.tab {
+  height: $control-height-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-mist-400;
+  transition:
+    background-color $duration-base $ease-in-out,
+    color $duration-base $ease-in-out;
+
+  &:hover {
+    color: $color-white;
+  }
+}
+
+.tabActive {
+  background: $color-volt-400;
+  color: $color-ink-950;
+
+  &:hover {
+    color: $color-ink-950;
+  }
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  margin-top: $space-4;
+  padding: $space-3 $space-3-5;
+  border: $border-width solid rgba($color-coral-400, 0.25);
+  border-radius: $radius-2xl;
+  background: rgba($color-coral-400, 0.1);
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-coral-300;
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+  margin-top: $space-0-5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-top: $space-5;
+}
+
+.submit {
+  width: 100%;
+  margin-top: $space-1;
+}
+
+.submitIcon {
+  width: $icon-size-sm;
+  height: $icon-size-sm;
+}

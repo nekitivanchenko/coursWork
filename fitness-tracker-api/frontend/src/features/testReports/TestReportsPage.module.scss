@@ -1,0 +1,470 @@
+@use 'abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.generatedAt {
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  padding-bottom: $space-2;
+  border-bottom: $border-width solid $color-line;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border: $border-width solid transparent;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $color-mist-400;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition:
+    color $duration-base $ease-in-out,
+    background $duration-base $ease-in-out;
+
+  &:hover {
+    color: $color-white;
+    background: rgba($color-white, 0.04);
+  }
+}
+
+.tabActive {
+  color: $color-white;
+  background: rgba($color-volt-400, 0.12);
+  border-color: rgba($color-volt-400, 0.35);
+}
+
+.tabCount {
+  padding: 0 $space-2;
+  border-radius: $radius-full;
+  background: rgba($color-white, 0.08);
+  font-size: $font-size-sm;
+}
+
+.section {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5;
+}
+
+.sectionTitle {
+  @include heading($font-size-xl);
+}
+
+.overallHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.overallValue {
+  font-size: $font-size-5xl;
+  font-weight: $font-weight-extrabold;
+  line-height: $line-height-none;
+  color: $color-white;
+}
+
+.overallMeta {
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  height: $space-4;
+  border-radius: $radius-full;
+  background: rgba($color-white, 0.06);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: $radius-full;
+  transition: width $duration-base $ease-in-out;
+}
+
+.fill-volt {
+  background: linear-gradient(90deg, $color-volt-400, $color-volt-300);
+}
+
+.fill-amber {
+  background: linear-gradient(90deg, $color-amber-400, $color-amber-300);
+}
+
+.fill-danger {
+  background: linear-gradient(90deg, $color-red-400, $color-red-300);
+}
+
+.statsGrid {
+  display: grid;
+  gap: $space-3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include from-sm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  border: $border-width solid $color-line;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.02);
+}
+
+.statValue {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-extrabold;
+  color: $color-white;
+}
+
+.valueVolt {
+  color: $color-volt-300;
+}
+
+.valueAmber {
+  color: $color-amber-300;
+}
+
+.valueDanger {
+  color: $color-red-300;
+}
+
+.statLabel {
+  @include label-caps;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.chip {
+  padding: $space-2 $space-3;
+  border: $border-width solid $color-line;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $color-mist-400;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-white;
+  }
+}
+
+.chipActive {
+  color: $color-white;
+  border-color: rgba($color-volt-400, 0.45);
+  background: rgba($color-volt-400, 0.12);
+}
+
+.search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: $space-2 $space-3;
+  border: $border-width solid $color-line;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.02);
+  color: $color-white;
+  font-size: $font-size-sm;
+
+  &::placeholder {
+    color: $color-mist-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba($color-volt-400, 0.45);
+  }
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.fileRow {
+  display: grid;
+  gap: $space-2;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 220px) auto;
+  align-items: center;
+}
+
+.filePath {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-mist-200;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filePct {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-mist-200;
+  text-align: right;
+}
+
+.gapList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gapItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3;
+  border: $border-width solid $color-line;
+  border-left: 3px solid $color-amber-400;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.02);
+}
+
+.gapTest {
+  font-size: $font-size-sm;
+  color: $color-white;
+}
+
+.gapReason {
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.legendText {
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.suiteList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.suite {
+  padding: $space-4;
+  border: $border-width solid $color-line;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.02);
+}
+
+.suiteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.suiteName {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-white;
+}
+
+.suiteTests {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: $space-3 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suiteTest {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  font-size: $font-size-sm;
+  color: $color-mist-200;
+}
+
+.testMain {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 0;
+}
+
+.testDuration {
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.testReason {
+  font-size: $font-size-sm;
+  color: $color-amber-300;
+}
+
+.testDetails {
+  font-size: $font-size-sm;
+  color: $color-mist-400;
+}
+
+.testMessage {
+  max-height: 260px;
+  margin: $space-2 0 0;
+  padding: $space-3;
+  overflow: auto;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.04);
+  color: $color-mist-200;
+  font-size: $font-size-sm;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.loadRun {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding-bottom: $space-5;
+  border-bottom: $border-width solid $color-line;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.loadHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.loadBadges {
+  display: flex;
+  gap: $space-2;
+}
+
+.loadAssertionsTitle {
+  @include heading($font-size-base);
+}
+
+.loadAssertions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loadAssertion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  font-size: $font-size-sm;
+  color: $color-mist-200;
+}
+
+.visualRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3;
+  border: $border-width solid $color-line;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.02);
+  font-size: $font-size-sm;
+  color: $color-mist-200;
+}
+
+.reportLink {
+  align-self: flex-start;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-volt-300;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.emptyCommand {
+  padding: $space-3;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  background: rgba($color-white, 0.04);
+  color: $color-mist-200;
+  font-size: $font-size-sm;
+}
+
+.state {
+  font-size: $font-size-base;
+  color: $color-mist-400;
+}
+
+@media (max-width: 640px) {
+  .fileRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-1;
+  }
+
+  .filePct {
+    text-align: left;
+  }
+}

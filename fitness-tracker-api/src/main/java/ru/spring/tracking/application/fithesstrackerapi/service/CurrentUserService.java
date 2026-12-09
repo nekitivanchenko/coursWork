@@ -7,7 +7,7 @@ import ru.spring.tracking.application.fithesstrackerapi.security.CustomUserDetai
 
 @Component
 public class CurrentUserService {
-    
+
     public Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof CustomUserDetails) {
@@ -16,7 +16,7 @@ public class CurrentUserService {
         }
         throw new SecurityException("User not authenticated");
     }
-    
+
     public CustomUserDetails getCurrentUserDetails() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof CustomUserDetails) {

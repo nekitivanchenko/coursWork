@@ -10,10 +10,10 @@ import java.util.List;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UserMapper {
-    
+
     UserResponseDTO toResponse(MyUser user);
-    
+
     MyUser toEntity(UserRequestDTO request);
-    
+
     List<UserResponseDTO> toResponseList(List<MyUser> users);
 }
